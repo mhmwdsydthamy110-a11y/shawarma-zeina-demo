@@ -319,12 +319,27 @@
 (function(){
   var MSG='\u062f\u0647 \u0646\u0645\u0648\u0630\u062c \u0639\u0631\u0636 \u062a\u062c\u0631\u064a\u0628\u064a\u060c \u0648\u0627\u0644\u0637\u0644\u0628 \u0645\u0634 \u0647\u064a\u0648\u0635\u0644 \u0644\u0644\u0645\u0637\u0639\u0645.';
   var TXT='\u0646\u0645\u0648\u0630\u062c \u0639\u0631\u0636 \u062a\u062c\u0631\u064a\u0628\u064a\u060c \u0627\u0644\u0637\u0644\u0628 \u0645\u0634 \u0647\u064a\u0648\u0635\u0644 \u0644\u0644\u0645\u0637\u0639\u0645.';
+  var noticeShown = false;
+  function showNotice(){
+    if (noticeShown) return;
+    noticeShown = true;
+    var d = document.createElement('div');
+    d.setAttribute('role','status');
+    d.textContent = TXT;
+    d.style.cssText = 'position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));z-index:200;max-width:320px;width:calc(100% - 32px);background:#111;color:#fff;font:600 12.5px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center;padding:10px 14px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.28);opacity:0;transform:translateX(-50%) translateY(8px);transition:opacity .25s ease,transform .25s ease;pointer-events:none';
+    document.body.appendChild(d);
+    requestAnimationFrame(function(){ d.style.opacity = '1'; d.style.transform = 'translateX(-50%) translateY(0)'; });
+    setTimeout(function(){
+      d.style.opacity = '0'; d.style.transform = 'translateX(-50%) translateY(8px)';
+      setTimeout(function(){ if (d.parentNode) d.parentNode.removeChild(d); }, 350);
+    }, 4200);
+  }
   document.addEventListener('click', function(e){
     var t = e.target;
     var a = t.closest ? t.closest('a[href*="wa.me"],a[href*="instagram.com"],a[href*="ig.me"]') : null;
-    if (a) { if (!window.confirm(MSG)) { e.preventDefault(); e.stopPropagation(); } return; }
-    var b = t.closest ? t.closest('button.cart-btn,a.cart-btn') : null;
-    if (b && /انسخ|اطلب|واتساب/.test(b.textContent)) { window.alert(MSG); }
+    if (a) { showNotice(); return; }
+    var b = t.closest ? t.closest('.cart-btn,button.cart-copy,.cart-copy,button.cart-send') : null;
+    if (b && /انسخ|واتساب|إنستقرام/.test(b.textContent)) { showNotice(); }
   }, true);
   function addNote(){
     var sheets = document.querySelectorAll('.cart-sheet,.cart-panel,#cartSheet');
