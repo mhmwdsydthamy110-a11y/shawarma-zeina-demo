@@ -60,3 +60,9 @@ body.has-cart{padding-bottom:88px}
 
 img{color:transparent;font-size:0}
 .mi-th,.pdp-media{background-color:rgba(0,0,0,.06)}
+
+/* معاينة الملخص — مفيش إرسال لأي رقم */
+.cart-preview{margin-top:4px;border:1px solid var(--cart-line, var(--c-line, rgba(0,0,0,.14)));border-radius:14px;background:var(--cart-soft, var(--c-soft, #f6f1ea));padding:12px 14px}
+.cart-preview[hidden]{display:none}
+.cart-preview-title{margin:0 0 8px;font-family:inherit;font-size:12.5px;line-height:1.75;color:var(--cart-ink, var(--c-ink, #1a120d));opacity:.9}
+.cart-preview-text{margin:0 0 10px;max-height:min(210px,30vh);overflow:auto;-webkit-overflow-scrolling:touch;white-space:pre-wrap;font:13px/1.8 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--cart-ink, var(--c-ink, #1a120d));background:rgba(255,255,255,.66);border-radius:10px;padding:10px;direction:rtl;text-align:right}
